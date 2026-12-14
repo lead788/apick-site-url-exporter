@@ -1,0 +1,25 @@
+{
+  "name": "apick-site-url-exporter",
+  "version": "1.0.0",
+  "description": "사이트 URL 목록 내보내기 — 사이트 하나의 페이지 주소 목록을 뽑아 CSV 로 저장합니다. 리뉴얼·SEO 점검의 첫 단계입니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "site-url-exporter": "bin/site-url-exporter.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/site-url-exporter.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "web",
+    "sitemap"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

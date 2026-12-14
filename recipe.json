@@ -1,0 +1,59 @@
+{
+  "id": "apick-site-url-exporter",
+  "bin": "site-url-exporter",
+  "title": "사이트 URL 목록 내보내기",
+  "description": "사이트 하나의 페이지 주소 목록을 뽑아 CSV 로 저장합니다. 리뉴얼·SEO 점검의 첫 단계입니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [
+    {
+      "name": "search",
+      "help": "URL 에 포함될 단어"
+    },
+    {
+      "name": "count",
+      "help": "최대 URL 수",
+      "default": "200"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_map",
+      "params": {
+        "url": "{input}",
+        "search": "{opt.search}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "사이트",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "URL",
+      "path": [
+        "_value"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "urls",
+      "links"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count",
+      "title": "URL 수"
+    }
+  ]
+}
